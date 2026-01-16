@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thiệp tốt nghiệp – Dương Minh Hiếu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #1f4ea5, #0b1023);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* ===== Stars ===== */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out alternate;
+    }
+
+    .star.big {
+      width: 4px;
+      height: 4px;
+      box-shadow: 0 0 10px white;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    /* ===== Shooting stars ===== */
+    .shooting-star {
+      position: absolute;
+      width: 160px;
+      height: 2px;
+      background: linear-gradient(90deg, white, transparent);
+      opacity: 0;
+      transform: rotate(-35deg);
+      animation: shoot 5s linear infinite;
+    }
+
+    .shooting-star:nth-child(1) {
+      top: -20px;
+      left: -200px;
+      animation-delay: 1s;
+    }
+
+    .shooting-star:nth-child(2) {
+      top: -80px;
+      left: -300px;
+      animation-delay: 3s;
+    }
+
+    .shooting-star:nth-child(3) {
+      top: -140px;
+      left: -250px;
+      animation-delay: 5s;
+    }
+
+    @keyframes shoot {
+      0% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translate(140vw, 110vh) rotate(-35deg);
+        opacity: 0;
+      }
+    }
+
+    /* ===== Moon ===== */
+    .moon {
+      position: absolute;
+      top: 50px;
+      right: 60px;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, #fff, #ddd);
+      border-radius: 50%;
+      box-shadow: 0 0 50px rgba(255,255,255,0.7);
+    }
+
+    /* ===== Ocean ===== */
+    .ocean {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 45%;
+      background: linear-gradient(to top, #002b5c, #0b3c6d);
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      width: 200%;
+      height: 120px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: waveMove 14s infinite linear;
+    }
+
+    .wave:nth-child(1) {
+      bottom: 0;
+      animation-duration: 18s;
+      opacity: 0.12;
+    }
+
+    .wave:nth-child(2) {
+      bottom: 30px;
+      animation-duration: 25s;
+      opacity: 0.08;
+    }
+
+    .wave:nth-child(3) {
+      bottom: 60px;
+      animation-duration: 35s;
+      opacity: 0.05;
+    }
+
+    .wave:nth-child(4) {
+      bottom: 90px;
+      animation-duration: 50s;
+      opacity: 0.03;
+    }
+
+    @keyframes waveMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ===== Card ===== */
+    .card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      width: 350px;
+      padding: 30px 26px 34px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      box-shadow: 0 0 60px rgba(255,255,255,0.25);
+      text-align: center;
+      opacity: 0;
+      animation: cardIn 1.8s forwards ease-out;
+    }
+
+    @keyframes cardIn {
+      to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .card .cap-icon {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      background: #ffcc66;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255,204,102,0.9);
+    }
+
+    .card .cap-icon i {
+      color: #000;
+      font-size: 22px;
+    }
+
+    .card .title {
+      letter-spacing: 3px;
+      color: #ffd56b;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card h1 {
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      text-shadow: 0 0 16px rgba(255,255,255,0.9);
+    }
+
+    .info {
+      font-size: 15px;
+      margin: 10px 0;
+      opacity: 0.95;
+    }
+
+    .info i {
+      color: #ffd56b;
+      margin-right: 6px;
+    }
+
+    .btn {
+      margin-top: 24px;
+      padding: 15px 28px;
+      border: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #000;
+      background: linear-gradient(135deg, #ff
